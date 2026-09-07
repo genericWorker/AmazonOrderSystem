@@ -65,16 +65,16 @@ public class AmazonOrdersMain {
         // Customer 1: Standard (Billing and Shipping are the same)
         Address davisBilling = new Address("1298 Hares Hill Road", "Kimberton", "PA", "19442", "United States");
         //  Billing and Shipping Address the same
-        customers.add(new Customer("CUS-221", "Michael Davis", "m.whitehead483@gmail.com","484=923=0320",  davisBilling, davisBilling));
+        customers.add(new Customer("CUS-221", "Michael Davis", "m.whitehead483@gmail.com","+1-484-923-0320",  davisBilling, davisBilling));
 
         // Customer 2: Gift Giver (Billing and Shipping are different)
         Address simpsonBilling = new Address("742 Evergreen Terrace", "Springfield", "IL", "62704", "United States");
         Address simpsonShipping = new Address("100 Universal City Plaza", "Universal City", "CA", "91608", "United States");
-        customers.add(new Customer("CUS-007", "Marge Simpson", "Marge@simpsons.io", "904-222-3141", simpsonBilling, simpsonShipping));
+        customers.add(new Customer("CUS-007", "Marge Simpson", "Marge@simpsons.io", "+1-904-222-3141", simpsonBilling, simpsonShipping));
 
         // Customer 3: International User
         Address holmesBillling = new Address("221B Baker Street", "London", "UK", "NW1 6XE", "United Kingdom");
-        customers.add(new Customer("CUS-999", "Sherlock Holmes","sholemes@sherlock.uk", "44-902-33-45",  holmesBillling, holmesBillling));
+        customers.add(new Customer("CUS-999", "Sherlock Holmes","sholemes@sherlock.uk", "44-902-334-527",  holmesBillling, holmesBillling));
 
         System.out.println("Customer database populated: " + customers.size() + " records loaded.");
     }
@@ -137,6 +137,10 @@ public class AmazonOrdersMain {
 
         // --- STAGE 1: PLACEMENT (Day 0) ---
         Customer buyer = findCustomerByName(customerName);
+        if (buyer == null) {
+            System.out.println("Cannot process order.  Customer not found...");
+            return;
+        }
         System.out.println("Login successful for customer: <" + customerName + ">\n");
 
         //  setting up order
@@ -175,6 +179,8 @@ public class AmazonOrdersMain {
         System.out.println(">>> STEP 3: ITEM SHIPPED & PAYMENT CHARGED");
         service.sendShipmentUpdate(myOrder);
         service.printInvoice(myOrder);
+
+
         //  Send order delay notification
 
         // --- STAGE 4: CARRIER DELAY (Day 4) ---
