@@ -178,8 +178,6 @@ public class AmazonOrdersMain {
 
         System.out.println(">>> STEP 3: ITEM SHIPPED & PAYMENT CHARGED");
         service.sendShipmentUpdate(myOrder);
-        service.printInvoice(myOrder);
-
 
         //  Send order delay notification
 
